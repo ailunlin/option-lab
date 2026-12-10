@@ -1116,6 +1116,10 @@ st.caption(
 )
 
 # OpenAI API Integration
+import hashlib
+import hmac
+import os
+
 from openai import OpenAI
 from dotenv import load_dotenv
 
@@ -1128,12 +1132,21 @@ st.caption(
     "AI-powered interpretation of option pricing results."
 )
 
-if st.button("Generate AI Analysis"):
+st.caption("Private access for the project owner.")
+owner_password = st.text_input("Owner password", type="password")
+owner_digest = hashlib.sha256(owner_password.encode("utf-8")).hexdigest()
+if not hmac.compare_digest(owner_digest, "af1d86b2ca6fbd3491d95d9d323e90537d01698a2c4446e1bbba066756efbdbe"):
+    st.stop()
+
+api_key = os.environ.get("OPENAI_API_KEY") or st.text_input(
+    "OpenAI API key for this session", type="password"
+)
+if st.button("Generate AI Analysis", disabled=not api_key):
 
     with st.spinner("Analysing model results..."):
 
         try:
-            client = OpenAI()
+            client = OpenAI(api_key=api_key)
 
             prompt = f"""
             Act as a financial modelling analyst.
