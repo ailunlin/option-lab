@@ -2,9 +2,11 @@
 
 How closely does a Monte Carlo simulation track the Black–Scholes price of a European option? This Python and Streamlit dashboard compares call and put prices, shows the absolute difference and plots convergence as the simulation count changes.
 
-[Open the interactive dashboard](https://option-lab-j4cheu6wq7houb3oubmmfx.streamlit.app/) · [View the pricing functions](dashboard.py#L15-L37) · [Ellen Lin’s portfolio](https://ailunlin.github.io/#projects)
+[Open Option Lab in your browser](https://ailunlin.github.io/option-lab/) · [View the pricing functions](dashboard.py#L15-L37) · [Ellen Lin’s portfolio](https://ailunlin.github.io/#projects)
 
-The hosted app may take time to wake up. The results below can be reviewed without an account or API key.
+The [interactive edition](https://ailunlin.github.io/option-lab/) calculates prices and draws charts on your device. Select a scenario or edit the assumptions, then explore price paths, convergence and payoffs. Export the comparison as a CSV. No sign-in or server wake-up is needed. [Browser source](https://github.com/ailunlin/ailunlin.github.io/tree/main/option-lab).
+
+The [original Python dashboard](https://option-lab-j4cheu6wq7houb3oubmmfx.streamlit.app/) includes a performance test and optional private AI commentary. Streamlit may take time to wake up. Both editions use the same seed and pricing assumptions.
 
 ## My contribution
 
@@ -27,7 +29,7 @@ These values were recomputed from the pricing functions using NumPy 2.3.5 and th
 
 ## How to check the results
 
-1. Open **Normal Market** and set the inputs to the values above. Compare call and put prices separately.
+1. Choose **Normal** in the browser edition or **Normal Market** in Streamlit and set the inputs to the values above. Compare call and put prices separately.
 2. Select **High Volatility** and keep the other inputs fixed. Both analytical prices should increase.
 3. For a fixed scenario, vary the simulation count from 1,000 to 1,000,000. Sampling error can rise between individual steps. The seed is fixed to make comparisons reproducible.
 4. For each scenario, check that the analytical call minus the put equals the spot minus the discounted strike.
