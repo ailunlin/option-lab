@@ -4,6 +4,8 @@ How much would a retailer pay to limit the cost of a supplier invoice without gi
 
 [Open Option Lab in your browser](https://ailunlin.github.io/option-lab/) · [View the pricing functions](dashboard.py#L15-L37) · [Ellen Lin’s portfolio](https://ailunlin.github.io/#projects)
 
+[![A €100,000 purchase order from Milan with three ways to pay within 90 days](./milan-order.jpg)](https://ailunlin.github.io/option-lab/#explore)
+
 ## The Milan order
 
 A fictional Taipei boutique owes €100,000 in 90 days and has a budget of NT$3.6 million. The buyer can wait, lock in a forward rate of NT$35.40 per euro, or buy a euro call with a strike of NT$35.00 and a premium of NT$0.60 per euro.
@@ -15,6 +17,14 @@ A fictional Taipei boutique owes €100,000 in 90 days and has a budget of NT$3.
 | Call including premium | NT$3,360,000 | NT$3,560,000 |
 
 Both hedges keep the order within budget. The call costs less than the forward when the euro falls below NT$34.80. Its maximum cost is NT$20,000 higher than the fixed forward payment. These are hypothetical quotes, excluding fees and financing.
+
+## A lower upfront cost or more upside?
+
+In this separate equity example, a call with a $100 strike costs $10.45 per share. Selling a second call at a $110 strike reduces the upfront cost to $4.41, but caps the spread’s profit at $5.59. At a final share price of $132.99, the original call earns $22.54.
+
+[![Strategy Studio compares a bull call spread in black with a single long call in bronze, showing profit at expiry and break-even prices](./strategy-studio.jpg)](https://ailunlin.github.io/option-lab/#strategy)
+
+[Compare the two strategies](https://ailunlin.github.io/option-lab/#strategy) by pinning **Long Call**, selecting **Bull Call Spread** and moving the stock price slider.
 
 ## Explore the analysis
 
